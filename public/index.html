@@ -45,13 +45,6 @@
         <div class="sidebar-layout">
             <div class="content-wrapper">
                 
-                <!-- قسم القصص (Stories) - تم تنظيفه من القصص الوهمية -->
-                <section class="stories-section" id="storiesSection">
-                    <div class="story-card add-story">
-                        <i class="fas fa-plus-circle"></i>
-                        <span>إضافة قصتك</span>
-                    </div>
-                    <!-- القصص الحقيقية سيتم تحميلها هنا برمجياً -->
                 </section>
 		
                 <!-- مربع كتابة المنشور (Composer) -->
@@ -180,3 +173,14 @@
     <script src="script.js"></script>
 </body>
 </html>
+<div class="stories-section" id="storiesSection">
+  <button id="addStoryBtn">+ Add Story</button>
+  <div id="storiesList"></div>
+</div>
+<div id="storyModal" style="display:none;">
+  <input type="text" id="storyTitle" placeholder="Title" />
+  <textarea id="storyContent" placeholder="Content"></textarea>
+  <input type="file" id="storyImage" />
+  <button id="submitStory">Post Story</button>
+  <button id="closeModal">Close</button>
+</div>

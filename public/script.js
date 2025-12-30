@@ -562,3 +562,36 @@ function addCreditLogin() {
 // استدعاء الدالة بعد تحميل الصفحة أو تغيير hash
 window.addEventListener("hashchange", addCreditLogin);
 window.addEventListener("DOMContentLoaded", addCreditLogin);
+const addStoryBtn = document.getElementById("addStoryBtn");
+const submitStory = document.getElementById("submitStory");
+const closeModal = document.getElementById("closeModal");
+const storiesList = document.getElementById("storiesList");
+
+
+submitStory.addEventListener("click", async () => {
+
+  const formData = new FormData();
+  formData.append("title", title);
+  formData.append("content", content);
+  if (imageFile) formData.append("image", imageFile);
+
+  const token = localStorage.getItem("token");
+  const res = await fetch("/api/stories", {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${token}` },
+    body: formData
+  });
+  else {
+  }
+});
+
+  const div = document.createElement("div");
+  storiesList.prepend(div);
+}
+
+async function loadStories() {
+  const res = await fetch("/api/stories");
+  const stories = await res.json();
+  stories.forEach(addStoryToList);
+}
+loadStories();
